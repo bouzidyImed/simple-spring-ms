@@ -1,0 +1,43 @@
+#server:
+#  port: 8761
+#eureka:
+#  client:
+#    register-with-eureka: false
+#    fetch-registry: false
+#    service-url:
+#      defaultZone: http://eureka-server:8761/eureka
+#  instance:
+#    hostname: eureka-server
+#management:
+#  endpoints:
+#    web:
+#      exposure:
+#        include: health
+
+spring:
+  config:
+    activate:
+      on-profile: docker
+
+server:
+  port: 8761
+  address: 0.0.0.0
+
+eureka:
+  instance:
+    hostname: eureka-server
+    prefer-ip-address: true
+  client:
+    register-with-eureka: true
+    fetch-registry: true
+    service-url:
+      defaultZone: http://eureka-server:8761/eureka
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+
+
+
